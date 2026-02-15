@@ -244,9 +244,10 @@
   max-width: 40rem
 
 // Set max-width to prevent horizontal overflow.
+// Uses 100% instead of viewport units to work inside sidebar layout.
 .max-w-100vw
-  // full viewport width minus some space for margins and paddings
-  max-width: calc(100vw - 5rem)
+  max-width: 100%
+  overflow-x: auto
 
 // Utility class to hide the element but keep the space.
 .hidden-space
@@ -279,7 +280,9 @@ section.stork-layout
 // Set 0 margin for full width top navbar position.
 body
   margin: 0
-  font-family: 'Open Sans', 'Helvetica Neue', sans-serif
+  font-family: 'Inter', 'Open Sans', 'Helvetica Neue', sans-serif
+  -webkit-font-smoothing: antialiased
+  -moz-osx-font-smoothing: grayscale
 
 // Root variables.
 :root
@@ -288,6 +291,65 @@ body
   // Missing css variables that were used before PrimeNG v18. They differ in the dark mode.
   --surface-ground: var(--p-surface-50)
   --surface-hover: var(--p-surface-100)
+
+  // ---------- Sidebar tokens (light mode) ----------
+  --sidebar-bg: #FFFFFF
+  --sidebar-border: #E2E8F0
+  --sidebar-text: #64748B
+  --sidebar-text-hover: #1E293B
+  --sidebar-hover-bg: #F1F5F9
+  --sidebar-active-bg: rgba(60, 80, 224, 0.08)
+  --sidebar-active-color: #3C50E0
+  --sidebar-active-border: #3C50E0
+  --sidebar-section-color: #94A3B8
+  --sidebar-header-border: #E2E8F0
+  --sidebar-logo-text: #1E293B
+  --sidebar-scrollbar: rgba(0, 0, 0, 0.12)
+  --sidebar-close-btn: #64748B
+  --sidebar-close-btn-hover: #1E293B
+
+  // ---------- Header tokens (light mode) ----------
+  --header-bg: #FFFFFF
+  --header-border: #E2E8F0
+  --header-shadow: 0 1px 3px rgba(0, 0, 0, 0.04)
+
+  // ---------- Stat card tokens (light mode) ----------
+  --stat-card-bg: #FFFFFF
+  --stat-card-border: #E2E8F0
+  --stat-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.08)
+
+  // ---------- Page content tokens (light mode) ----------
+  --page-content-bg: var(--p-surface-50)
+
   &.dark
     --surface-ground: var(--p-surface-950)
     --surface-hover: var(--p-surface-800)
+
+    // ---------- Sidebar tokens (dark mode) ----------
+    --sidebar-bg: #1C2434
+    --sidebar-border: rgba(255, 255, 255, 0.04)
+    --sidebar-text: #DEE4EE
+    --sidebar-text-hover: #FFFFFF
+    --sidebar-hover-bg: #333A48
+    --sidebar-active-bg: rgba(60, 80, 224, 0.12)
+    --sidebar-active-color: #3C50E0
+    --sidebar-active-border: #3C50E0
+    --sidebar-section-color: #8A99AF
+    --sidebar-header-border: rgba(255, 255, 255, 0.08)
+    --sidebar-logo-text: #FFFFFF
+    --sidebar-scrollbar: rgba(255, 255, 255, 0.15)
+    --sidebar-close-btn: #DEE4EE
+    --sidebar-close-btn-hover: #FFFFFF
+
+    // ---------- Header tokens (dark mode) ----------
+    --header-bg: #1A222C
+    --header-border: #2E3A47
+    --header-shadow: 0 1px 3px rgba(0, 0, 0, 0.2)
+
+    // ---------- Stat card tokens (dark mode) ----------
+    --stat-card-bg: #1D2A39
+    --stat-card-border: #2E3A47
+    --stat-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.3)
+
+    // ---------- Page content tokens (dark mode) ----------
+    --page-content-bg: #111928

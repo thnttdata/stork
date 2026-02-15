@@ -1,3 +1,7 @@
 [submodule "hooks/ldap"]
 	path = hooks/stork-server-ldap
 	url = ../../isc-projects/stork-hook-ldap.git
+[submodule "stork"]
+	path = stork
+	url = git@github.com:thnttdata/stork.git
+	branch = ntt/custom

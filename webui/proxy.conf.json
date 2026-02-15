@@ -1,20 +1,20 @@
 {
-    "/api/*": {
-        "target": "http://localhost:8080",
-        "secure": false
-    },
-    "/sse": {
-        "target": "http://localhost:8080",
-        "secure": false,
-        "logLevel": "debug",
-        "changeOrigin": true
-    },
-    "/swagger.json": {
-        "target": "http://localhost:8080",
-        "secure": false
-    },
-    "/stork-install-agent.sh": {
-        "target": "http://localhost:8080",
-        "secure": false
-    }
+  "/api/*": {
+    "target": "http://172.20.19.79:8088",
+    "secure": false
+  },
+  "/sse": {
+    "target": "http://172.20.19.79:8088",
+    "secure": false,
+    "logLevel": "debug",
+    "changeOrigin": true
+  },
+  "/swagger.json": {
+    "target": "http://172.20.19.79:8088",
+    "secure": false
+  },
+  "/stork-install-agent.sh": {
+    "target": "http://172.20.19.79:8088",
+    "secure": false
+  }
 }

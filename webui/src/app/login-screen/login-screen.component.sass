@@ -1,169 +1,116 @@
-// Breakpoint for responsive view.
-// It's the minimum viewport width at which Stork logo and "Stork" anchor text
-// of the .login-screen__logo container fit in one line.
+// ==========================================================================
+// TailAdmin-inspired login screen
+// ==========================================================================
+
 $layout-breakpoint: 640px
 
 .login-screen__wrapper
-    // Use the full page width and height.
-    position: absolute
-    top: 0
-    right: 0
-    bottom: 0
-    left: 0
+  position: absolute
+  inset: 0
 
 .login-screen
-    // Dark blue-gray background (NTT branding).
-    background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #01579b 100%)
-    // White text.
-    color: var(--p-surface-0)
-    // Enable flex.
-    display: flex
-    // Organize the items vertically.
-    flex-direction: column
-    // Center the items horizontally.
-    align-items: center
-    // Use full width.
-    width: 100%
-    // Use full height but allow to expand over if needed.
-    min-height: 100%
+  background: linear-gradient(135deg, #1C2434 0%, #1a237e 40%, #0d47a1 70%, #01579b 100%)
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  width: 100%
+  min-height: 100%
+  padding: 2rem 1rem
 
-.login-screen__content
-    // Enable flex.
-    display: flex
-    // Organize the items vertically.
-    flex-direction: column
-    // Center the items horizontally.
-    align-items: center
-    // Use full width.
-    width: 100%
-    // Responsive view for smaller screens.
-    @media screen and (max-width: $layout-breakpoint)
-        // Leave little space on the left and right for smaller screens.
-        width: 95%
+.login-screen__card
+  background: #fff
+  border-radius: 1rem
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25)
+  padding: 2.5rem 3rem
+  width: 66.666%
+  max-width: 640px
+  min-width: 320px
+  display: flex
+  flex-direction: column
+  align-items: center
 
 .login-screen__logo
-    // Set the top spacing.
-    margin-top: 5vh
-    // Enable flex.
-    display: flex
-    // Center align items.
-    align-items: center
-    // Responsive view for smaller screens.
-    min-height: 250px
-    // For bigger screens display big Stork title.
-    .medium-title
-        display: none
-    .big-title
-        display: block
-    @media screen and (max-width: $layout-breakpoint)
-        // Change flex container direction to column.
-        flex-direction: column
-        // For smaller screens display medium Stork title.
-        .medium-title
-            display: block
-            margin-top: 2.5rem
-            margin-bottom: 2.5rem
-        .big-title
-            display: none
+  margin-bottom: 1rem
 
-    a
-        @layer high
-            // Override default color for links.
-            color: var(--p-surface-0)
-            // Short spacing between icon and text.
-            margin-left: 2rem
-            // Responsive view for smaller screens.
-            @media screen and (max-width: $layout-breakpoint)
-                // Margin is not needed because of column layout for smaller screens.
-                margin-left: 0
-    img
-        // Center logo icon vertically.
-        vertical-align: middle
+.login-screen__title
+  font-size: 1.75rem
+  font-weight: 700
+  color: #1C2434
+  margin: 0 0 0.25rem
+
+.login-screen__subtitle
+  font-size: 1rem
+  color: #64748b
+  margin: 0 0 0.25rem
 
 .login-screen__version
-    // Make version indistinctive.
-    font-style: italic
-
-.login-screen-intro
-    // Bigger text.
-    font-size: 2rem
-    // Small space between version and intro text.
-    margin-top: 1rem
-    a
-        @layer high
-            // Override default color for links.
-            color: var(--p-surface-0)
-            // Add underline to links.
-            text-decoration: underline
+  font-size: 0.8125rem
+  color: #94a3b8
+  font-style: italic
+  margin-bottom: 2rem
 
 .login-screen__authentication
-    // Add top spacing.
-    margin-top: 10vh
-    // Use the limited, fixed width.
-    width: 60%
-
-.login-screen__authentication-selector
-    .authentication-methods-wrapper
-        // Limit the maximum width of the dropdown to fit inputs that are below.
-        max-width: 400px
-        width: 100%
-    p
-        // Justify the authentication description.
-        text-align: justify
-
-@layer high
-    :host ::ng-deep .login-screen__authentication-inputs
-        // Limit the maximum width of the input area to be convenient for typing.
-        max-width: 400px
-        // Center the input area.
-        margin: auto
-
-        input, button, .password-component
-            // Expand to full width.
-            width: 100%
-
-        & > div:first-child
-            // Make a space for floating label.
-            margin-bottom: 2rem
-            margin-top: 2rem
-        & > div:not(:first-child)
-            // Spacing between inputs.
-            margin-top: 8px
-        & > div:last-child
-            // Spacing between button and above input.
-            margin-top: 18px
+  width: 100%
 
 .login-screen__authentication-loader
-    // Center the loader spinner horizontally.
-    display: block
-    text-align: center
+  display: block
+  text-align: center
 
 .login-screen__authentication-selector
-    // Center the selector and description horizontally.
-    display: flex
-    flex-direction: column
-    align-items: center
-    img
-        // Icon dimensions.
-        height: 42px
-        width: 42px
-        // Keep ratio.
-        object-fit: contain
+  margin-bottom: 1.5rem
+  .authentication-methods-wrapper
+    width: 100%
+  img
+    height: 42px
+    width: 42px
+    object-fit: contain
+
+.login-screen__method-desc
+  text-align: center
+  color: #64748b
+  font-size: 0.875rem
+  margin-top: 0.5rem
+
+@layer high
+  :host ::ng-deep .login-screen__authentication-inputs
+    width: 100%
+
+    input, button, .password-component
+      width: 100%
+
+    // Larger input height with more padding
+    input.p-inputtext, .p-password input
+      padding: 0.875rem 0.75rem
+      &:focus, &:enabled:focus
+        border-color: #1C2434
+        box-shadow: 0 0 0 1px #1C2434
+
+    // Labels: bigger and bold
+    .p-floatlabel label
+      font-size: 1.125rem
+      font-weight: 600
+
+    // Float label color when focused
+    .p-floatlabel:has(input:focus) label,
+    .p-floatlabel:has(.p-inputwrapper-focus) label
+      color: #1C2434
+
+    & > div:first-child
+      margin-bottom: 1.75rem
+    & > div:not(:first-child)
+      margin-top: 1.25rem
+    & > div:last-child
+      margin-top: 1.75rem
 
 .login-screen__welcome
-    // Add top spacing.
-    margin-top: 5vh
-    // Fit the content in case of a short welcome.
-    width: fit-content
-    // Do not extend beyond the 80% of the screen width.
-    max-width: 80%
+  margin-top: 1.5rem
+  width: 66.666%
+  max-width: 640px
+  min-width: 320px
 
 .login-screen__footer
-    // Center horizontally and align to the bottom.
-    margin: auto 0 5px 0
-    // A little spacing on top.
-    padding-top: 8px
-    // Responsive view for smaller screens.
-    @media screen and (max-width: $layout-breakpoint)
-        // Apply regular margin for smaller screens.
-        margin: 0.5rem
+  margin-top: 2rem
+  color: rgba(255, 255, 255, 0.6)
+  font-size: 0.8125rem
+

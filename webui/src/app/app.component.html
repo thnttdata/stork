@@ -1,42 +1,90 @@
-<div *ngIf="currentUser">
-  <div class="flex align-items-center top-navbar">
-    <div class="flex-grow-1">
-      <p-menubar [model]="menuItems" breakpoint="1390px" [dt]="appMenubar" styleClass="app-menubar">
-        <ng-template #start>
-          <div class="flex align-items-center gap-2 mr-2 sm:mr-4 ml-1 sm:ml-2">
-            <a routerLink="/" class="logo no-underline flex flex-shrink-0 align-items-center gap-2"
-              pTooltip="Version: {{ storkVersion }} <br> Build Date: {{ storkBuildDate }}"
-              tooltipStyleClass="stork-version-tooltip" [escape]="false">
-              <img src="assets/ntt-logo.svg" id="small-stork-logo-img" height="36" width="36" />
-              <span class="hidden xl:block">
-                <img src="assets/ntt-title.svg" class="medium-title" width="140" height="28" />
-              </span>
-            </a>
-          </div>
-        </ng-template>
-        <ng-template #end>
-          <div class="flex align-items-center gap-2 mx-1 sm:mx-2">
-            <p-toggleButton [(ngModel)]="isDark" (onChange)="changeTheme($event.checked)" onIcon="pi pi-moon"
-              offIcon="pi pi-sun" ariaLabel="Dark/light mode" size="small" [onLabel]="null" [offLabel]="null"
-              [dt]="darkModeToggleButton" />
-            <p-progressSpinner *ngIf="(loadingInProgress | async)['state']"
-              [pTooltip]="(loadingInProgress | async)['text']" styleClass="w-2rem h-2rem white-spinner" strokeWidth="6"
-              animationDuration=".5s"></p-progressSpinner>
-            <app-global-search></app-global-search>
-            <p-splitButton label="Logout ({{ this.currentUser.login || this.currentUser.email }})" icon="pi pi-sign-out"
-              id="logout-button" (onClick)="signOut()" [model]="userMenuItems"
-              title="Logout ({{ this.currentUser.login || this.currentUser.email }})"></p-splitButton>
-          </div>
-        </ng-template>
-      </p-menubar>
-    </div>
-  </div>
-  <div>
-    <app-priority-errors-panel></app-priority-errors-panel>
-  </div>
-</div>
-<div class="m-3">
-  <p-toast styleClass="stork-toast"></p-toast>
+<div class="app-layout" [class.has-sidebar]="!!currentUser">
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-backdrop" [class.active]="sidebarOpen" (click)="sidebarOpen = false"></div>
 
-  <router-outlet></router-outlet>
+  <!-- Sidebar -->
+  <aside *ngIf="currentUser" class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-header">
+      <a routerLink="/" class="sidebar-logo no-underline"
+        pTooltip="Version: {{ storkVersion }} &lt;br&gt; Build Date: {{ storkBuildDate }}" tooltipPosition="right"
+        [escape]="false">
+        <img src="assets/ntt-logo.svg" width="32" height="32" alt="NTT Lab" />
+        <span class="sidebar-logo-text">NTT Lab DHCP</span>
+      </a>
+      <button class="sidebar-close-btn" (click)="sidebarOpen = false" aria-label="Close sidebar">
+        <i class="pi pi-arrow-left"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-body">
+      <!-- Dashboard (standalone) -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">MENU</h3>
+        <ul class="sidebar-menu">
+          <li>
+            <a routerLink="/dashboard" routerLinkActive="active" class="sidebar-link" (click)="sidebarOpen = false">
+              <i class="fa fa-tachometer-alt sidebar-link-icon"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Dynamic menu groups -->
+      <ng-container *ngFor="let group of menuItems">
+        <div *ngIf="group.visible !== false && hasVisibleItems(group)" class="sidebar-section">
+          <h3 class="sidebar-section-title">{{ group.label | uppercase }}</h3>
+          <ul class="sidebar-menu">
+            <ng-container *ngFor="let item of group.items">
+              <li *ngIf="item.visible !== false && item.id !== 'dashboard' && item.id !== 'dns-dashboard'">
+                <a *ngIf="item.routerLink" [routerLink]="item.routerLink" [queryParams]="item.queryParams"
+                  [target]="item.target" routerLinkActive="active" class="sidebar-link" (click)="sidebarOpen = false">
+                  <i [class]="item.icon" class="sidebar-link-icon"></i>
+                  <span>{{ item.label }}</span>
+                  <span *ngIf="item.badge" class="sidebar-badge" [ngClass]="item.badgeStyleClass"></span>
+                </a>
+                <a *ngIf="item.url && !item.routerLink" [href]="item.url" [target]="item.target || '_blank'"
+                  class="sidebar-link">
+                  <i [class]="item.icon" class="sidebar-link-icon"></i>
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+      </ng-container>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-area">
+    <!-- Top Header -->
+    <header *ngIf="currentUser" class="top-header">
+      <div class="header-left">
+        <button class="btn-hamburger" (click)="sidebarOpen = !sidebarOpen" aria-label="Toggle sidebar">
+          <i class="pi pi-bars"></i>
+        </button>
+      </div>
+      <div class="header-right">
+        <p-progressSpinner *ngIf="(loadingInProgress | async)['state']" [pTooltip]="(loadingInProgress | async)['text']"
+          styleClass="w-2rem h-2rem" strokeWidth="6" animationDuration=".5s"></p-progressSpinner>
+        <app-global-search></app-global-search>
+        <p-toggleButton [(ngModel)]="isDark" (onChange)="changeTheme($event.checked)" onIcon="pi pi-moon"
+          offIcon="pi pi-sun" ariaLabel="Dark/light mode" size="small" [onLabel]="null" [offLabel]="null"
+          [dt]="darkModeToggleButton" />
+        <p-splitButton [label]="currentUser.login || currentUser.email" icon="pi pi-user" id="logout-button"
+          (onClick)="signOut()" [model]="userMenuItems"
+          [title]="'Logout (' + (currentUser.login || currentUser.email) + ')'"></p-splitButton>
+      </div>
+    </header>
+
+    <div *ngIf="currentUser">
+      <app-priority-errors-panel></app-priority-errors-panel>
+    </div>
+
+    <main [class]="currentUser ? 'page-content' : 'login-content'">
+      <p-toast styleClass="stork-toast"></p-toast>
+      <router-outlet></router-outlet>
+    </main>
+  </div>
 </div>

@@ -1,3 +1,65 @@
+// ==========================================================================
+// TailAdmin-inspired stat cards — uses global CSS custom properties
+// from styles.sass for reliable dark/light mode switching.
+// ==========================================================================
+
+.stat-cards
+  margin-bottom: 1.5rem
+
+.stat-card
+  display: flex
+  align-items: center
+  gap: 1rem
+  padding: 1.25rem 1.5rem
+  background: var(--stat-card-bg)
+  border: 1px solid var(--stat-card-border)
+  border-radius: 0.75rem
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)
+  transition: box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease
+  height: 100%
+  &:hover
+    box-shadow: var(--stat-card-hover-shadow)
+
+.stat-card-icon
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 48px
+  height: 48px
+  border-radius: 50%
+  font-size: 1.25rem
+  flex-shrink: 0
+  &--blue
+    background: rgba(60, 80, 224, 0.1)
+    color: #3C50E0
+  &--green
+    background: rgba(16, 185, 129, 0.1)
+    color: #10B981
+  &--purple
+    background: rgba(139, 92, 246, 0.1)
+    color: #8B5CF6
+  &--orange
+    background: rgba(245, 158, 11, 0.1)
+    color: #F59E0B
+
+.stat-card-info
+  display: flex
+  flex-direction: column
+
+.stat-card-value
+  font-size: 1.75rem
+  font-weight: 700
+  color: var(--p-text-color)
+  line-height: 1.2
+
+.stat-card-label
+  font-size: 0.875rem
+  color: var(--p-text-muted-color)
+  margin-top: 0.125rem
+
+// ==========================================================================
+// Dashboard panel overrides
+// ==========================================================================
 @layer high
   :host ::ng-deep
     // Reduce right padding in the panel with Events table.
