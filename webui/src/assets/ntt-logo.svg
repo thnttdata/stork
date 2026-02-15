@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Shield body -->
+  <path d="M100 10 L180 50 L180 110 Q180 170 100 190 Q20 170 20 110 L20 50 Z"
+        fill="none" stroke="#fff" stroke-width="4"/>
+  <!-- Network icon (simplified hub-and-spoke) -->
+  <circle cx="100" cy="90" r="18" fill="none" stroke="#fff" stroke-width="3"/>
+  <circle cx="100" cy="90" r="6" fill="#fff"/>
+  <!-- Spokes -->
+  <line x1="100" y1="72" x2="100" y2="52" stroke="#fff" stroke-width="2.5"/>
+  <line x1="118" y1="90" x2="138" y2="90" stroke="#fff" stroke-width="2.5"/>
+  <line x1="82" y1="90" x2="62" y2="90" stroke="#fff" stroke-width="2.5"/>
+  <line x1="113" y1="77" x2="128" y2="62" stroke="#fff" stroke-width="2.5"/>
+  <line x1="87" y1="77" x2="72" y2="62" stroke="#fff" stroke-width="2.5"/>
+  <line x1="113" y1="103" x2="128" y2="118" stroke="#fff" stroke-width="2.5"/>
+  <line x1="87" y1="103" x2="72" y2="118" stroke="#fff" stroke-width="2.5"/>
+  <!-- Endpoint dots -->
+  <circle cx="100" cy="48" r="5" fill="#fff"/>
+  <circle cx="142" cy="90" r="5" fill="#fff"/>
+  <circle cx="58" cy="90" r="5" fill="#fff"/>
+  <circle cx="131" cy="59" r="5" fill="#fff"/>
+  <circle cx="69" cy="59" r="5" fill="#fff"/>
+  <circle cx="131" cy="121" r="5" fill="#fff"/>
+  <circle cx="69" cy="121" r="5" fill="#fff"/>
+  <!-- "DHCP" label -->
+  <text x="100" y="155" text-anchor="middle"
+        font-family="'Segoe UI', Arial, sans-serif"
+        font-size="22" font-weight="700" fill="#fff" letter-spacing="3">
+    DHCP
+  </text>
+</svg>
